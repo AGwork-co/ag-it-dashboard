@@ -29,6 +29,8 @@ After the first successful `Build & Deploy Dashboard` run, the site is live at:
 Click **Actions → Build & Deploy Dashboard → Run workflow** to trigger an immediate refresh.
 The in-page **Refresh Data** button does the same via the Cloudflare worker.
 
+GitHub turns off scheduled workflows in a public repository after 60 days with no commits or pull requests. This repo does not commit the built page, so that clock can run out and the button then fails. The worker turns the workflow back on only when GitHub disabled it for inactivity, using the existing `GH_TOKEN`, then starts the build. If that token cannot enable workflows, a repo admin has to open the workflow and click **Enable workflow**.
+
 ## Schedule
 
 The dashboard auto-refreshes 3× daily on weekdays (UTC cron `0 13,17,21 * * 1-5`):
