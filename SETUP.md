@@ -43,3 +43,5 @@ The dashboard rebuilds automatically 3× per weekday (UTC `13/17/21`):
 - ~3:00 PM CST / 4:00 PM CDT
 
 You can also trigger a manual refresh anytime from the Actions tab or the in-page Refresh button.
+
+If the button reports that the deploy workflow is disabled, GitHub has turned it off after 60 days without a commit or pull request. The refresh worker turns it back on in that case. If it cannot, open **Actions → Build & Deploy Dashboard** and click **Enable workflow**.
